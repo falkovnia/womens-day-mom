@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css"
+    >
+    <style>
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #emoji-container, main {
+            width: 100%;
+            height: 100vh;
+        }
+
+        #emoji-container {
+            position: absolute;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        main {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translateY(-30vh) rotate(90deg) scale(1.2);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-60vh) rotate(180deg) scale(0.8);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translateY(-90vh) rotate(270deg) scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+
+            }
+            
+            25% {
+                transform: rotate(-10deg) scale(0.9);
+
+            }
+            75% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 4rem);
+            pointer-events: auto;
+            cursor: pointer;
+            animation: float var(--duration) ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--glow-color));
+            z-index: 1;
+            view-timeline-name: --emoji-timeline;
+            animation-timeline: auto;
+            user-select: none;
+        }
+
+        #iLoveYou {
+            animation: shake 15s ease-in-out infinite;
+        }
+
+        #iLoveYou span {
+            margin: 0 .5em;
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        main > section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            color: white;
+            text-align: center;
+            z-index: 100;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            &:hover {
+                background: rgba(255, 255, 255, 0.1);
+                scale: 1.05;
+            }
+        }
+    </style>
+    <title>Happy Women's Day</title>
+  </head>
+  <body>
+    <div id="emoji-container"></div>
+    <main>
+        <section>
+            <h1>Happy Women's Day Mom!</h1>
+            <p id="iLoveYou"><span>💖</span>I Love a-mama<span>💖</span></p>
+        </section>
+    </main>
+    <script type="module">
+        
+        const container = document.getElementById('emoji-container');
+
+        const emojis = [
+            '🚀', '⭐', '🌟', '✨', '💫', '🌙', '☀️', '🌈', '🔥', '💎',
+            '🎨', '🎭', '🎪', '🎢', '🎡', '🎠', '🎯', '🎲', '🎮', '🕹️',
+            '🌸', '🌺', '🌻', '🌼', '🌷', '🌹', '🏵️', '💐', '🪷', '🪻',
+            '🦋', '🐝', '🐞', '🦄', '🐉', '🦚', '🦩', '🦜', '🐬', '🦈',
+            '🍎', '🍊', '🍋', '🍇', '🍓', '🍒', '🥝', '🍑', '🥭', '🍍',
+            '💜', '💙', '💚', '💛', '🧡', '❤️', '🖤', '🤍', '💖', '💝',
+            '🎵', '🎶', '🎼', '🎹', '🎸', '🎺', '🎻', '🥁', '🪘', '🎤'
+        ];
+
+        let emojiCount = 0
+        const desiredCount = 30;
+
+        const themes = {
+            neon: {
+                bg: 'linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%)',
+                colors: ['#ff006e', '#8338ec', '#3a86ff', '#06ffa5', '#ffbe0b', '#ff5400', '#9b5de5', '#00f5d4', '#fee440', '#f72585']
+            },
+            sunset: {
+                bg: 'linear-gradient(135deg, #1a1a2e 0%, #4a1942 50%, #801336 100%)',
+                colors: ['#ff6b6b', '#feca57', '#ff9ff3', '#f368e0', '#ff9f43', '#ee5a24', '#ffeaa7', '#fd79a8', '#e17055', '#d63031']
+            },
+            ocean: {
+                bg: 'linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #0d4f6e 100%)',
+                colors: ['#00d2d3', '#54a0ff', '#5f27cd', '#01a3a4', '#2e86de', '#0abde3', '#48dbfb', '#00cec9', '#74b9ff', '#81ecec']
+            },
+            forest: {
+                bg: 'linear-gradient(135deg, #0a1f0a 0%, #1a3a1a 50%, #2d4a2d 100%)',
+                colors: ['#00b894', '#55a630', '#80b918', '#aacc00', '#bfd200', '#2d6a4f', '#40916c', '#52b788', '#74c69d', '#95d5b2']
+            },
+            candy: {
+                bg: 'linear-gradient(135deg, #2d1b4e 0%, #4a2c6a 50%, #6b3d8a 100%)',
+                colors: ['#ff6f91', '#ff9671', '#ffc75f', '#f9f871', '#d65db1', '#845ec2', '#ff61a6', '#ffc312', '#c44569', '#f8b500']
+            }
+        };
+
+        let glowColors = themes.neon.colors;
+
+        const config = structuredClone({
+            minDuration: 8,
+            maxDuration: 20,
+            minSize: 1.5,
+            maxSize: 4
+        });
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            emoji.textContent = emojis.at(Math.floor(Math.random() * emojis.length)); // .at() method
+
+            const duration = config.minDuration + Math.random() * (config.maxDuration - config.minDuration);
+            const glowColor = glowColors.at(Math.floor(Math.random() * glowColors.length));
+
+            emoji.style.setProperty('--duration', `${duration}s`);
+            emoji.style.left = `${Math.random() * 100}vw`;
+            emoji.style.bottom = '-5rem';
+            emoji.style.animationDelay = `${Math.random() * -duration}s`;
+            emoji.style.setProperty('--glow-color', glowColor);
+
+            container.appendChild(emoji);
+            emojiCount = container.querySelectorAll('.emoji').length;
+        }
+
+        container.addEventListener('click', (e) => {
+            const emoji = e.target.closest('.emoji');
+            if (!emoji) return;
+            
+            const rect = emoji.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const color = emoji.style.getPropertyValue('--glow-color') || glowColors[0];
+            
+            // Burst particles
+            for (let i = 0; i < 20; i++) {
+                const angle = (i / 20) * Math.PI * 2;
+                const velocity = 50 + Math.random() * 100;
+                const px = x + Math.cos(angle) * velocity;
+                const py = y + Math.sin(angle) * velocity;
+                
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.cssText = `
+                    left: ${x}px; top: ${y}px;
+                    width: 12px; height: 12px;
+                    background: ${color};
+                    box-shadow: 0 0 20px ${color};
+                `;
+                container.appendChild(p);
+                
+                p.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${px - x}px, ${py - y}px) scale(0)`, opacity: 0 }
+                ], { duration: 600, easing: 'ease-out', fill: 'forwards' })
+                .onfinish = () => p.remove();
+            }
+            
+            // Remove emoji with scale animation
+            emoji.animate([
+                { transform: 'scale(1.5)', opacity: 1 },
+                { transform: 'scale(0)', opacity: 0 }
+            ], { duration: 200 }).onfinish = () => {
+                emoji.remove();
+                emojiCount = container.querySelectorAll('.emoji').length;
+            };
+        });
+
+        setInterval(() => {
+            const currentCount = container.querySelectorAll('.emoji').length;
+
+            if (currentCount < desiredCount) {
+                createEmoji();
+            }
+        }, 200);
+    </script>
+  </body>
+</html>
